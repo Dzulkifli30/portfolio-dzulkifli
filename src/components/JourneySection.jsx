@@ -100,10 +100,10 @@ function JourneySection() {
             data-index={index}
             className={`transition-all duration-700 ease-out ${visibleCards[index] ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-24'}`}
           >
-            <article className="group rounded-[22px] border border-line bg-ink-soft/65 p-8 max-[600px]:rounded-2xl max-[600px]:p-5 hover:border-gold/50 hover:-translate-y-2 transition-transform duration-300">
+            <article className="group border border-line bg-ink-soft/65 p-8 max-[600px]:p-5 hover:border-gold/50 hover:-translate-y-2 transition-transform duration-300">
               <div className="mb-7 flex items-start justify-between gap-6 max-[700px]:flex-col max-[700px]:gap-4">
                 <div className="mb-3 flex items-center gap-3 text-gold">
-                  <div className="w-14 h-14 flex items-center justify-center rounded-xl border border-line group-hover:border-gold/50 overflow-hidden p-1.5">
+                  <div className="w-14 h-14 flex items-center justify-center overflow-hidden p-1.5">
                     <img className="max-w-full max-h-full object-contain" src={item.logo} alt={`${item.organization} logo`} />
                   </div>
                   <div className="">
@@ -112,18 +112,18 @@ function JourneySection() {
                   </div>
                 </div>
                 <div className="grid shrink-0 gap-2 max-[700px]:w-full">
-                  <span className="flex items-center gap-2 rounded-full border border-line px-3 py-2 font-sans text-xs text-paper-muted max-[700px]:w-fit">
+                  <span className="flex items-center gap-2 px-3 py-2 font-sans text-xs text-paper-muted max-[700px]:w-fit">
                     <FiCalendar className="size-3.5 text-gold" aria-hidden="true" />
                     {item.period}
                   </span>
-                  <span className="flex items-center gap-2 rounded-full border border-line px-3 py-2 font-sans text-xs text-paper-muted max-[700px]:w-fit">
+                  <span className="flex items-center gap-2 px-3 py-2 font-sans text-xs text-paper-muted max-[700px]:w-fit">
                     <FiMapPin className="size-3.5 text-gold" aria-hidden="true" />
                     {item.location}
                   </span>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-line group-hover:border-gold/50 bg-ink/35 p-5 max-[600px]:p-4">
+              <div className="p-2 max-[600px]:p-4">
                 <div className="mb-3 flex items-center gap-2 text-gold">
                   <FiCode className="size-4" aria-hidden="true" />
                   <p className="mb-0 font-sans text-xs font-semibold uppercase tracking-[.12em]">Role Overview</p>

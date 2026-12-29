@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { FaGithub, FaWhatsapp, FaLinkedinIn } from "react-icons/fa";
+import { FaLocationDot } from "react-icons/fa6";
+import { MdEmail } from "react-icons/md";
 
 const contact = {
   location: ['https://maps.app.goo', 'gl/1gojeqbmLbmqmdAT6'],
@@ -13,11 +16,11 @@ const openContact = (parts) => {
 }
 
 const contactCards = [
-  { label: 'Location', value: 'Cibinong, Bogor, Indonesia', parts: contact.location, icon: '⌖' },
-  { label: 'Email', value: 'Send an email', parts: ['mailto:', ...contact.email], icon: '@' },
-  { label: 'GitHub', value: 'github.com/dzulkifli30', parts: contact.github, icon: '◉' },
-  { label: 'LinkedIn', value: 'in/dzulkifli-cibinong', parts: contact.linkedin, icon: 'in' },
-  { label: 'WhatsApp', value: 'Start a conversation', parts: contact.whatsapp, icon: '◌' },
+  { label: 'Location', value: 'Cibinong, Bogor, Indonesia', parts: contact.location, icon: FaLocationDot },
+  { label: 'Email', value: 'Send an email', parts: ['mailto:', ...contact.email], icon: MdEmail },
+  { label: 'GitHub', value: 'github.com/dzulkifli30', parts: contact.github, icon: FaGithub },
+  { label: 'LinkedIn', value: 'in/dzulkifli-cibinong', parts: contact.linkedin, icon: FaLinkedinIn },
+  { label: 'WhatsApp', value: 'Start a conversation', parts: contact.whatsapp, icon: FaWhatsapp },
 ]
 
 function ContactSection() {
@@ -71,7 +74,7 @@ function ContactSection() {
   return (
     <section id="contact" className="bg-ink py-30 max-[800px]:py-20 overflow-hidden">
       <div className="mx-auto max-[800px]:w-[calc(100%-40px)]">
-        
+
         {/* Teks Pembuka: Muncul dari samping kiri */}
         <div
           ref={headerRef}
@@ -91,7 +94,7 @@ function ContactSection() {
         <div className="grid grid-cols-3 gap-4.75 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
           {contactCards.map((card, index) => (
             /* Wrapper Div untuk Card Contact: Muncul saat di-scroll ke masing-masing card */
-            <div 
+            <div
               key={card.label}
               ref={(el) => { cardRefs.current[index] = el; }}
               data-index={index}
@@ -105,7 +108,7 @@ function ContactSection() {
               >
                 <span className="flex items-start justify-between text-[1.5rem] text-paper-muted">
                   <span className="flex items-start gap-3 text-[1.5rem] text-paper-muted space-x-4">
-                    <span aria-hidden="true">{card.icon}</span>
+                    <card.icon />
                     <span className="md:hidden block">
                       <span className="block font-mono text-[.65rem] uppercase tracking-[.16em] text-paper-muted">{card.label}</span>
                       <span className="block text-[.98rem] font-medium">{card.value}</span>
@@ -122,7 +125,7 @@ function ContactSection() {
           ))}
 
           {/* Wrapper Div untuk Card "Hire Me": Muncul saat di-scroll ke bagian ini */}
-          <div 
+          <div
             ref={(el) => { cardRefs.current[contactCards.length] = el; }}
             data-index={contactCards.length}
             className={`transition-all duration-700 ease-out ${visibleCards[contactCards.length] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-16'}`}
